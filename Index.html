@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آنلاین شاپ</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f4f6f9;
+ color:#222;
+}
+header{
+ background:#172554;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+}
+header h1{margin:0 0 10px}
+.container{max-width:950px;margin:auto;padding:20px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+.card,.order{
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0001;
+}
+.card{text-align:center}
+.price{color:#15803d;font-weight:bold}
+.order{margin-top:25px}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-family:inherit;
+}
+button{
+ width:100%;
+ padding:14px;
+ background:#16a34a;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+ cursor:pointer;
+}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛍️ آنلاین شاپ</h1>
+<p>خرید آسان، سریع و مطمئن</p>
+</header>
+
+<div class="container">
+
+<h2>محصولات فروشگاه</h2>
+
+<div class="products">
+
+<div class="card">
+<h3>محصول شماره ۱</h3>
+<p>توضیحات محصول</p>
+<p class="price">۱۵۰٬۰۰۰ تومان</p>
+</div>
+
+<div class="card">
+<h3>محصول شماره ۲</h3>
+<p>توضیحات محصول</p>
+<p class="price">۲۵۰٬۰۰۰ تومان</p>
+</div>
+
+<div class="card">
+<h3>محصول شماره ۳</h3>
+<p>توضیحات محصول</p>
+<p class="price">۳۵۰٬۰۰۰ تومان</p>
+</div>
+
+</div>
+
+<div class="order">
+<h2>📦 ثبت سفارش</h2>
+
+<form id="orderForm">
+
+<input id="name" placeholder="نام و نام خانوادگی" required>
+
+<input id="phone" type="tel" placeholder="شماره تماس" required>
+
+<select id="product" required>
+<option value="">انتخاب محصول</option>
+<option>محصول شماره ۱</option>
+<option>محصول شماره ۲</option>
+<option>محصول شماره ۳</option>
+</select>
+
+<input id="quantity" type="number" min="1" value="1" required>
+
+<textarea id="address" placeholder="آدرس کامل تحویل سفارش" required></textarea>
+
+<textarea id="description" placeholder="توضیحات بیشتر (اختیاری)"></textarea>
+
+<button type="submit">ثبت سفارش در واتساپ</button>
+
+</form>
+</div>
+</div>
+
+<footer>
+تمام حقوق متعلق به آنلاین شاپ است.
+</footer>
+
+<script>
+const whatsappNumber = "989197649207";
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const message =
+ "سلام، سفارش جدید از آنلاین شاپ:\n"+
+ "نام: "+document.getElementById("name").value+"\n"+
+ "تلفن: "+document.getElementById("phone").value+"\n"+
+ "محصول: "+document.getElementById("product").value+"\n"+
+ "تعداد: "+document.getElementById("quantity").value+"\n"+
+ "آدرس: "+document.getElementById("address").value+"\n"+
+ "توضیحات: "+document.getElementById("description").value;
+
+ const url="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message);
+
+ window.open(url,"_blank");
+});
+</script>
+
+</body>
+</html>
